@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .modal-backdrop.show {
+            opacity: 0.7 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-3">User List</h2>
+
+    <!-- TABLE -->
+    <table class="table table-bordered" id="userTable">
+        <thead class="table-light">
+        <tr>
+            <th>Username</th>
+            <th>Fullname</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- NEW USER BUTTON -->
+    <button class="btn btn-primary" id="openModalBtn">New User</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">New User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <label>Username</label>
+                <input type="text" id="username" class="form-control mb-2">
+
+                <label>Fullname</label>
+                <input type="text" id="fullname" class="form-control mb-2">
+
+                <label>Email</label>
+                <input type="email" id="email" class="form-control">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" id="addUserBtn">Add User</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let userList = [];
+
+let modal = new bootstrap.Modal(document.getElementById('userModal'));
+
+$("#openModalBtn").click(function () {
+    clearForm();
+    modal.show();
+});
+
+$("#addUserBtn").click(function () {
+    let username = $("#username").val().trim();
+    let fullname = $("#fullname").val().trim();
+    let email = $("#email").val().trim();
+
+    if (username === "" || fullname === "" || email === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    // Create user object
+    let user = {
+        username: username,
+        fullname: fullname,
+        email: email,
+    };
+
+    // Add to array
+    userList.push(user);
+
+    // Update table
+    $("#userTable tbody").append(`
+        <tr>
+            <td>${user.username}</td>
+            <td>${user.fullname}</td>
+            <td>${user.email}</td>
+        </tr>
+    `);
+
+    clearForm();
+    modal.hide();
+});
+
+// Clear form fields
+function clearForm() {
+    $("#username").val("");
+    $("#fullname").val("");
+    $("#email").val("");
+}
+</script>
+
+</body>
+</html>
